@@ -75,7 +75,12 @@ def main(page: ft.Page):
 
 ft.app(target=main)```
 
-En la implementación técnica, se cumplió con el requisito de habilitar el evento on_click para cada componente interactivo, utilizando la función integrada eval() de Python para procesar las cadenas matemáticas y un bloque de control de excepciones try-except para evitar el cierre inesperado de la aplicación en caso de errores aritméticos. Finalmente, para compartir el proyecto de manera pública y realizar la entrega, utilicé Git Bash para inicializar el repositorio local, preparar los archivos evitando la subida del entorno virtual mediante un archivo .gitignore, y realizar la carga a GitHub mediante la siguiente secuencia de comandos que vinculan el trabajo local con el servidor remoto:
+En la implementación técnica, se cumplió con el requisito de habilitar el evento on_click para cada componente interactivo, utilizando la función integrada eval() de Python para procesar las cadenas matemáticas y un bloque de control de excepciones try-except para evitar el cierre inesperado de la aplicación en caso de errores aritméticos. 
+En esta imagen se muestra la calculadora:
+<img width="395" height="365" alt="image" src="https://github.com/user-attachments/assets/bfd153c1-6560-474c-9f19-52281bfbeafb" />
+<img width="394" height="382" alt="image" src="https://github.com/user-attachments/assets/bbbc5c9b-ed03-4ea5-b552-dda42e6710ef" />
+
+Finalmente, para compartir el proyecto de manera pública y realizar la entrega, utilicé Git Bash para inicializar el repositorio local, preparar los archivos evitando la subida del entorno virtual mediante un archivo .gitignore, y realizar la carga a GitHub mediante la siguiente secuencia de comandos que vinculan el trabajo local con el servidor remoto:
 
 ```Bash
  git config --global user.email "tu_correo@ejemplo.com"
