@@ -13,7 +13,7 @@ Este proyecto consiste en el desarrollo de una interfaz gráfica para una calcul
 Configuración
 Para el desarrollo de esta actividad, se realizaron los siguientes pasos técnicos:
 
-1. Instalación de Python: Se descargó e instaló la versión 3.x desde el sitio oficial.
+1. Instalación de Python: Se descargó e instaló la versión 3.14 desde el sitio oficial.
 2. Editor de Código: Se configuró **Visual Studio Code (VSC)** con las extensiones de Python para escribir el código.
 3. Librería Flet: Se instaló el framework mediante la terminal con el comando:
   [text](url)
