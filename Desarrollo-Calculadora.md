@@ -21,18 +21,18 @@ Para el desarrollo de esta actividad, se realizaron los siguientes pasos técnic
 El proceso técnico comenzó con la instalación de Python, asegurando la activación de la casilla "Add Python to PATH" para su reconocimiento global, seguido de la instalación de Visual Studio Code y Git Bash desde sus sitios oficiales para habilitar el entorno de desarrollo y la terminal tipo Unix. La organización de archivos se realizó directamente en el escritorio de la computadora, donde utilicé la terminal para crear la jerarquía de carpetas necesaria mediante el comando mkdir, accediendo después a la ruta y abriendo el editor de código con el comando de apertura de VS Code. Los comandos ejecutados en Git Bash para este inicio fueron los siguientes:
 
 ```Bash
-
  mkdir -p ~/Desktop/TAP/calculadora
 cd ~/Desktop/TAP/calculadora
 code .```
+
 Ya con el editor abierto, procedí a configurar el entorno virtual (venv) dentro de la carpeta calculadora para aislar las dependencias del proyecto y evitar conflictos con otras instalaciones, siguiendo estrictamente las recomendaciones oficiales de la documentación de Flet. Los comandos que ejecuté en la terminal para crear el entorno, activarlo e instalar la librería completa con todas sus dependencias fueron los siguientes:
 
 ```Bash
-
  python -m venv .venv
 source .venv/Scripts/activate
 pip install 'flet[all]'
 flet --version```
+
 Con el entorno virtual .venv activo y verificado, programé la aplicación en el archivo main.py. La interfaz se diseñó utilizando un componente ft.TextField como pantalla de resultados configurado en modo de solo lectura para garantizar que la interacción sea únicamente mediante los botones integrados. La arquitectura del código emplea una función principal que gestiona los eventos de clic a través de la propiedad data de los botones, permitiendo que una sola lógica centralizada procese números y operadores por igual. El código fuente completo implementado es el siguiente:
 
 ```Python
@@ -137,13 +137,13 @@ ft.app(target=main)```
 
 En la implementación técnica, se cumplió con el requisito de habilitar el evento on_click para cada componente interactivo, utilizando la función integrada eval() de Python para procesar las cadenas matemáticas y un bloque de control de excepciones try-except para evitar el cierre inesperado de la aplicación en caso de errores aritméticos. 
 En esta imagen se muestra la calculadora:
+
 <img width="395" height="365" alt="image" src="https://github.com/user-attachments/assets/bfd153c1-6560-474c-9f19-52281bfbeafb" />
 <img width="394" height="382" alt="image" src="https://github.com/user-attachments/assets/bbbc5c9b-ed03-4ea5-b552-dda42e6710ef" />
 
 Finalmente, para compartir el proyecto de manera pública y realizar la entrega, utilicé Git Bash para inicializar el repositorio local, preparar los archivos evitando la subida del entorno virtual mediante un archivo .gitignore, y realizar la carga a GitHub mediante la siguiente secuencia de comandos que vinculan el trabajo local con el servidor remoto:
 
 ```Bash
- git config --global user.email "tu_correo@ejemplo.com"
 git config --global user.name "SosaXPabloC"
 git init
 git add .
