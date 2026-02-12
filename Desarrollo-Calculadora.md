@@ -36,41 +36,101 @@ flet --version```
 Con el entorno virtual .venv activo y verificado, programé la aplicación en el archivo main.py. La interfaz se diseñó utilizando un componente ft.TextField como pantalla de resultados configurado en modo de solo lectura para garantizar que la interacción sea únicamente mediante los botones integrados. La arquitectura del código emplea una función principal que gestiona los eventos de clic a través de la propiedad data de los botones, permitiendo que una sola lógica centralizada procese números y operadores por igual. El código fuente completo implementado es el siguiente:
 
 ```Python
-
- import flet as ft
+import flet as ft
 
 def main(page: ft.Page):
     page.title = "Calculadora TAP"
-    page.window_width = 300
-    page.window_height = 500
-    
-    display = ft.TextField(value="0", read_only=True, text_align=ft.TextAlign.RIGHT)
+    page.window_width = 280
+    page.window_height = 450
+    page.window_resizable = False
+    page.padding = 15
+    page.bgcolor = "#f0f0f0"
 
-    def click_boton(e):
+    # DISPLAY DE LA CALCULADORA, INICIALMENTE EN 0, CON UN FONDO GRIS CLARO Y ALINEADO A LA DERECHA
+    display = ft.Text(
+        value="0",
+        size=28,
+        weight=ft.FontWeight.BOLD
+    )
+
+    cont_display = ft.Container(
+        content=display,
+        bgcolor=ft.Colors.BLACK12,
+        height=70,
+        alignment=ft.Alignment(1, 0),  # derecha
+        padding=10,
+        border=ft.border.all(1, ft.Colors.GREY)
+    )
+
+    # LOGICA DE LOS BOTONES, RECIBE EL EVENTO Y REALIZA LA OPERACION CORRESPONDIENTE
+    def boton_click(e):
         valor = e.control.data
+
         if valor == "C":
             display.value = "0"
+
         elif valor == "=":
             try:
                 display.value = str(eval(display.value))
             except:
                 display.value = "Error"
+
         else:
             if display.value == "0" or display.value == "Error":
                 display.value = valor
             else:
                 display.value += valor
+
         page.update()
 
-    def crear_boton(valor):
-        return ft.ElevatedButton(valor, data=valor, on_click=click_boton)
+    # ESTO CREA LOS BOTONES DE LA CALCULADORA, RECIBIENDO EL TEXTO Y COLOR COMO PARAMETROS
+    def crear_boton(texto, color="blue"):
+        return ft.Container(
+            content=ft.Text(texto, size=20, color=ft.Colors.WHITE),
+            bgcolor=color,
+            expand=1,
+            height=55,
+            alignment=ft.Alignment(0, 0),
+            border=ft.border.all(1, ft.Colors.WHITE),
+            on_click=boton_click,
+            data=texto
+        )
 
+    # BOTONES NUMERICOS IMPLEMENTADOS
+    seccion_numeros = ft.Column(
+        controls=[
+            ft.Row([crear_boton("7"), crear_boton("8"), crear_boton("9")]),
+            ft.Row([crear_boton("4"), crear_boton("5"), crear_boton("6")]),
+            ft.Row([crear_boton("1"), crear_boton("2"), crear_boton("3")]),
+            ft.Row([crear_boton("0"), crear_boton("C"), crear_boton("=")]),
+        ],
+        spacing=5
+    )
+
+    # REALIZACION DE OPERACIONES BASICAS, SUMA, RESTA, MULTIPLICACION Y DIVISION
+    seccion_operaciones = ft.Row(
+        controls=[
+            crear_boton("+", "green"),
+            crear_boton("-", "green"),
+            crear_boton("*", "green"),
+            crear_boton("/", "green"),
+        ],
+        spacing=5
+    )
+
+    # CONSTRUCCION FINAL DE LA CALCULADORA, AGREGANDO EL DISPLAY Y LOS BOTONES A LA PAGINA PRINCIPAL
     page.add(
-        display,
-        ft.Row([crear_boton("7"), crear_boton("8"), crear_boton("9"), crear_boton("/")]),
-        ft.Row([crear_boton("4"), crear_boton("5"), crear_boton("6"), crear_boton("*")]),
-        ft.Row([crear_boton("1"), crear_boton("2"), crear_boton("3"), crear_boton("-")]),
-        ft.Row([crear_boton("0"), crear_boton("C"), crear_boton("="), crear_boton("+")]),
+        ft.Column(
+            controls=[
+                ft.Text("Numeros:", size=12),
+                cont_display,
+                ft.Divider(),
+                ft.Text("Operaciones:", size=12),
+                seccion_numeros,
+                seccion_operaciones
+            ],
+            spacing=10
+        )
     )
 
 ft.app(target=main)```
