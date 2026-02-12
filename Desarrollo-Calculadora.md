@@ -1,1 +1,88 @@
-Welcome to the calculadora-flet wiki!
+Calculadora TAP
+Alumno: Sosa Xochimanca Pablo César  
+Fecha: Febrero 2026 
+Actividad 0 Primer apunte prueba de repositorio público
+
+
+
+Descripción
+Este proyecto consiste en el desarrollo de una interfaz gráfica para una calculadora funcional utilizando el lenguaje **Python** y el framework **Flet**. Esta aplicación permite realizar operaciones básicas (suma, resta, multiplicación y división) mediante una interfaz intuitiva, minimalista y manejo de eventos en tiempo real.
+
+
+
+Configuración
+Para el desarrollo de esta actividad, se realizaron los siguientes pasos técnicos:
+
+1. Instalación de Python: Se descargó e instaló la versión 3.x desde el sitio oficial.
+2. Editor de Código: Se configuró **Visual Studio Code (VSC)** con las extensiones de Python para escribir el código.
+3. Librería Flet: Se instaló el framework mediante la terminal con el comando:
+  [text](url)
+
+El proceso técnico comenzó con la instalación de Python, asegurando la activación de la casilla "Add Python to PATH" para su reconocimiento global, seguido de la instalación de Visual Studio Code y Git Bash desde sus sitios oficiales para habilitar el entorno de desarrollo y la terminal tipo Unix. La organización de archivos se realizó directamente en el escritorio de la computadora, donde utilicé la terminal para crear la jerarquía de carpetas necesaria mediante el comando mkdir, accediendo después a la ruta y abriendo el editor de código con el comando de apertura de VS Code. Los comandos ejecutados en Git Bash para este inicio fueron los siguientes:
+
+```Bash
+
+ mkdir -p ~/Desktop/TAP/calculadora
+cd ~/Desktop/TAP/calculadora
+code .```
+Ya con el editor abierto, procedí a configurar el entorno virtual (venv) dentro de la carpeta calculadora para aislar las dependencias del proyecto y evitar conflictos con otras instalaciones, siguiendo estrictamente las recomendaciones oficiales de la documentación de Flet. Los comandos que ejecuté en la terminal para crear el entorno, activarlo e instalar la librería completa con todas sus dependencias fueron los siguientes:
+
+```Bash
+
+ python -m venv .venv
+source .venv/Scripts/activate
+pip install 'flet[all]'
+flet --version```
+Con el entorno virtual .venv activo y verificado, programé la aplicación en el archivo main.py. La interfaz se diseñó utilizando un componente ft.TextField como pantalla de resultados configurado en modo de solo lectura para garantizar que la interacción sea únicamente mediante los botones integrados. La arquitectura del código emplea una función principal que gestiona los eventos de clic a través de la propiedad data de los botones, permitiendo que una sola lógica centralizada procese números y operadores por igual. El código fuente completo implementado es el siguiente:
+
+```Python
+
+ import flet as ft
+
+def main(page: ft.Page):
+    page.title = "Calculadora TAP"
+    page.window_width = 300
+    page.window_height = 500
+    
+    display = ft.TextField(value="0", read_only=True, text_align=ft.TextAlign.RIGHT)
+
+    def click_boton(e):
+        valor = e.control.data
+        if valor == "C":
+            display.value = "0"
+        elif valor == "=":
+            try:
+                display.value = str(eval(display.value))
+            except:
+                display.value = "Error"
+        else:
+            if display.value == "0" or display.value == "Error":
+                display.value = valor
+            else:
+                display.value += valor
+        page.update()
+
+    def crear_boton(valor):
+        return ft.ElevatedButton(valor, data=valor, on_click=click_boton)
+
+    page.add(
+        display,
+        ft.Row([crear_boton("7"), crear_boton("8"), crear_boton("9"), crear_boton("/")]),
+        ft.Row([crear_boton("4"), crear_boton("5"), crear_boton("6"), crear_boton("*")]),
+        ft.Row([crear_boton("1"), crear_boton("2"), crear_boton("3"), crear_boton("-")]),
+        ft.Row([crear_boton("0"), crear_boton("C"), crear_boton("="), crear_boton("+")]),
+    )
+
+ft.app(target=main)```
+
+En la implementación técnica, se cumplió con el requisito de habilitar el evento on_click para cada componente interactivo, utilizando la función integrada eval() de Python para procesar las cadenas matemáticas y un bloque de control de excepciones try-except para evitar el cierre inesperado de la aplicación en caso de errores aritméticos. Finalmente, para compartir el proyecto de manera pública y realizar la entrega, utilicé Git Bash para inicializar el repositorio local, preparar los archivos evitando la subida del entorno virtual mediante un archivo .gitignore, y realizar la carga a GitHub mediante la siguiente secuencia de comandos que vinculan el trabajo local con el servidor remoto:
+
+```Bash
+ git config --global user.email "tu_correo@ejemplo.com"
+git config --global user.name "SosaXPabloC"
+git init
+git add .
+git commit -m "Entrega completa: Materiales, Carpetas, Flet y Lógica"
+git branch -M main
+git remote add origin https://github.com/SosaXPabloC/calculadora-flet.git
+git push -u origin main``` 
